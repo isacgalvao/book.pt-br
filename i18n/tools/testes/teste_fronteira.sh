@@ -20,7 +20,7 @@
 # o de um commit inteiro: s10); k:ID = o mesmo cenário ID rodado pelo check.py (código de saída e linha
 # de resumo). Depois dos cenários, confere o texto das mensagens e que o módulo só chama git de leitura
 # e deixa o .git intacto.
-# shellcheck disable=SC2317  # as funções s_ID dos cenários e as de checagem são chamadas pelo nome
+# shellcheck disable=SC2317,SC2329  # as funções s_ID dos cenários e as de checagem são chamadas pelo nome
 set -u
 export LC_ALL=C
 
