@@ -320,7 +320,7 @@ commita "entregas e README"
 confere 1 "copilot/x com um arquivo fora de i18n/entregas/ch05/" --ramo copilot/x
 tem "(e) branch copilot/*: só i18n/entregas/<CAP>/*.json e po/pt-BR.po podem mudar; fora disso: README.md" "  ... lista o arquivo"
 
-# O estado de merge documentado (AGENTS.md): o orquestrador aplica as entregas no PO do branch do
+# O estado de merge documentado (i18n/AGENTS.md): o orquestrador aplica as entregas no PO do branch do
 # PR e apaga i18n/entregas/<CAP>/ antes do merge; sobra só o PO, que as regras (a) a (d) julgam.
 cenario copilot-po "$BASE_PRINCIPAL"
 S1="Posse é um conjunto de regras." escreve_po

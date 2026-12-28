@@ -14,7 +14,7 @@ Como funciona:
 * A requisição é um POST simples (urllib) para https://api.anthropic.com/v1/messages
   com os cabeçalhos `x-api-key`, `anthropic-version: 2023-06-01` e
   `content-type: application/json`, e o corpo {model, max_tokens, system, messages}.
-* O prompt de sistema reúne as regras do portador (seção do AGENTS.md, se houver; senão
+* O prompt de sistema reúne as regras do portador (seção do i18n/AGENTS.md, se houver; senão
   um texto embutido), o guia de estilo e SÓ os termos do glossário que aparecem nos
   msgids do lote. As entradas vão no turno do usuário, como um bloco JSON marcado como
   DADO NÃO CONFIÁVEL vindo do upstream.
@@ -42,7 +42,7 @@ Variáveis de ambiente:
     PTBR_MODELO_TRADUCAO    modelo, se --modelo não for dado (padrão: claude-haiku-5-5)
     PTBR_GLOSSARIO          glossário alternativo (padrão: i18n/glossario.yml)
     PTBR_GUIA               guia de estilo alternativo (padrão: i18n/GUIA-DE-ESTILO.md)
-    PTBR_AGENTS             AGENTS.md alternativo (padrão: AGENTS.md na raiz do repositório)
+    PTBR_AGENTS             AGENTS.md alternativo (padrão: i18n/AGENTS.md; o da raiz é do upstream)
     PTBR_DEBUG              1 = um erro inesperado mostra o traceback em vez de sair com 2
     PTBR_API_URL            SÓ PARA TESTES: servidor local no lugar da API. Só aceita
                             http(s)://127.0.0.1, localhost ou [::1], para que a chave
@@ -425,7 +425,7 @@ def _arq_guia():
 
 
 def _arq_agents():
-    return Path(os.environ.get("PTBR_AGENTS") or RAIZ / "AGENTS.md")
+    return Path(os.environ.get("PTBR_AGENTS") or RAIZ / "i18n" / "AGENTS.md")
 
 
 def carregar_glossario(caminho=None):

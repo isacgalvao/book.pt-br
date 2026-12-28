@@ -37,9 +37,9 @@ from checks.base import Achado, ErroAmbiente  # noqa: E402
 NOME = "titulos"
 PRECISA = ("en",)
 
-# O slugs.py grava o PO: tradutor e revisor não o rodam (AGENTS.md, "Quem escreve no PO").
+# O slugs.py grava o PO: tradutor e revisor não o rodam (i18n/AGENTS.md, "Quem escreve no PO").
 _DICA = ("(só o orquestrador corrige: flock po/pt-BR.po.lock python3 i18n/tools/slugs.py "
-         "--en DIR, com DIR = `i18n/build.sh en OUT` em um OUT novo; veja AGENTS.md)")
+         "--en DIR, com DIR = `i18n/build.sh en OUT` em um OUT novo; veja i18n/AGENTS.md)")
 
 
 def _sem_nota_de_remocao(motivo):

@@ -1,7 +1,7 @@
 # CONTRATO v2 — book.pt-br em gettext/PO + tradução completa
 
 Read this whole file before changing tooling. It is the single source of truth for tool names,
-flags and formats (§6). Process, roles, model policy and safety rules live in `AGENTS.md`, which
+flags and formats (§6). Process, roles, model policy and safety rules live in `i18n/AGENTS.md`, which
 prevails over §8-§9 here; §8-§9 record the infrastructure phase. A task prompt may narrow your
 task but never overrides the safety rules. Version 2 (2026-10-15) replaces the v1 contract of the
 previous session, whose container died (see §0). Written in English on purpose: it is the agents'
@@ -39,7 +39,7 @@ passes in one or two verification rounds. Two rules above all:
   `README.md`, `ADMIN_TASKS.md`, `.github/workflows/main.yml`, `nostarch/`, `*-edition/`,
   `redirects/`, `rust-toolchain`, ...) stays BYTE-IDENTICAL to upstream.
   `git diff --name-only $(git merge-base HEAD upstream/main) HEAD` must list only fork paths.
-- Fork-owned paths (the ONLY paths the fork may add or change): `AGENTS.md`, `CLAUDE.md`,
+- Fork-owned paths (the ONLY paths the fork may add or change): `CLAUDE.md`,
   `.github/README.md`, `.github/copilot-instructions.md`, `.github/workflows/ptbr-*.yml`,
   `po/**`, `i18n/**`.
 - The translation lives in `po/pt-BR.po`. At build time `mdbook-gettext`
@@ -53,10 +53,12 @@ passes in one or two verification rounds. Two rules above all:
 - Sync with upstream = real `git merge upstream/main` + `msgmerge --previous` (changed paragraphs
   become fuzzy with the old English in `#| msgid`; new ones come empty). The merge SHOULD be
   clean because the fork never touches upstream paths; a conflict is a high-severity error
-  (upstream may one day create a path the fork also uses, e.g. `AGENTS.md`).
+  (the upstream may create a path the fork also uses: it did so with the root `AGENTS.md` on
+  2026-12-03, and the fork's file moved to `i18n/AGENTS.md`; the root one is upstream's).
 - The base is frozen at upstream `1500248d` (Rust 1.98) during infrastructure, wave 0 and wave 1
   (note of 2026-10-15). Note of 2026-10-18: the spike ends with the base still at `1500248d`, and
-  the freeze lasts until the maintainer decides to merge a newer upstream (AGENTS.md, “Papéis”).
+  the freeze lasts until the maintainer decides to merge a newer upstream (i18n/AGENTS.md,
+  “Papéis”).
   Only the orchestrator (or the `ptbr-sync.yml` workflow, once the maintainer configures it)
   fetches/merges upstream, and never in the middle of a chapter wave.
 
@@ -174,7 +176,7 @@ decision): measure progress with `status.py` / `po_util`, never with msgfmt.
    recompiles nor creates an entry. Old entries are NEVER pruned (about 195 MB each; any change
    in `packages/mdbook-trpl` adds one). To reclaim the disk by hand, with no build running, delete
    the `<32 hex>` entries (and their `.lock` files) you no longer need, or the whole cache
-   directory, always a path you resolved yourself and outside the repository (AGENTS.md, safety
+   directory, always a path you resolved yourself and outside the repository (i18n/AGENTS.md, safety
    rule 5): the next pt build recompiles the one it needs (minutes). `target-upstream/`, in the
    same directory, holds the upstream preprocessors when `CARGO_TARGET_DIR` is unset and can go
    too.
@@ -384,7 +386,7 @@ its swap is lost.
   file). Accept only a nonexistent dir, an empty dir, or a previous output. The build then uses
   the canonical path the function prints, never the raw argument. The reference implementation
   is `valida_saida` in `i18n/build.sh`; test it only by calling the FUNCTION with fake paths
-  inside `mktemp -d` (AGENTS.md safety rule 2) — NEVER test the guard by running build.sh or
+  inside `mktemp -d` (i18n/AGENTS.md safety rule 2) — NEVER test the guard by running build.sh or
   mdbook with a dangerous path. The versioned reference suite is
   `i18n/tools/testes/teste_trava.sh` (it also proves, by mutation, that each rule 1 to 6 of the
   function is covered: the test empties the rule's body in a copy and requires the suite to fail).
@@ -605,7 +607,7 @@ it selects instead the entries whose id is in ARQ, translated or not (still subj
 `achados[].id`; achados without id are skipped with a warning) or a list of ids one per line
 (blank lines and lines starting with `#` are ignored); an unreadable, non-UTF-8 or empty ARQ, or
 one with no id, is a usage error; ids that entered no batch (other chapter, unknown, empty by
-rule) are listed on stderr. It serves the normalization round (AGENTS.md, stage E6): only what
+rule) are listed on stderr. It serves the normalization round (i18n/AGENTS.md, stage E6): only what
 the check pointed at goes to the translator. Splits into
 batches of at most --palavras words of msgid (never split one entry: an entry larger than the
 limit forms a batch alone; if a file boundary or a heading entry, one whose msgid is an ATX title
@@ -836,8 +838,8 @@ achado naming it. `--so` takes check names (also `sincronia`) separated by comma
   POST to `https://api.anthropic.com/v1/messages` (headers `x-api-key`,
   `anthropic-version: 2023-06-01`, `content-type: application/json`; body `{model, max_tokens
   ~16000, system, messages}`); model from --modelo, else env `PTBR_MODELO_TRADUCAO`, else
-  `claude-haiku-5-5`. Prompt = the porter rules (the section of AGENTS.md whose title has the word
-  "portador"; a built-in text if AGENTS.md or the section is missing, with a warning) +
+  `claude-haiku-5-5`. Prompt = the porter rules (the section of i18n/AGENTS.md whose title has the word
+  "portador"; a built-in text if i18n/AGENTS.md or the section is missing, with a warning) +
   GUIA-DE-ESTILO.md (a missing or empty guide is exit 2: there is no fallback for it) + the
   glossary subset (same matcher as `lotes.py`, §6 lotes) + the entries as a JSON block marked as
   untrusted upstream data (a fuzzy entry without `msgid_anterior` gets a warning and the rule to
@@ -988,7 +990,7 @@ only inform), 1 violation, 2 usage or environment. Test: `i18n/tools/testes/test
     (`ATRASO_MAX_DIAS`) and there is no open `sync/*` PR, measured against the clock, so a
     stopped upstream is not a lag; the UPSTREAM BOUNDARY guard (`guarda_fronteira`, the same
     function in `preparar`, which warns early before the merge, and in `publicar`, which decides):
-    the upstream may not bring a fork path (`po/`, `i18n/`, `AGENTS.md`, `CLAUDE.md`,
+    the upstream may not bring a fork path (`po/`, `i18n/`, `CLAUDE.md`,
     `.github/README.md`, `.github/copilot-instructions.md`, `.github/workflows/ptbr-*`), an
     agent-instruction file (`CLAUDE.md`, `CLAUDE.local.md`, `AGENTS.md`, `GEMINI.md`, `.mcp.json`
     anywhere, `.github/instructions/`, `.claude` and `.cursor` at any depth, as a folder or as a
@@ -1013,7 +1015,7 @@ only inform), 1 violation, 2 usage or environment. Test: `i18n/tools/testes/test
     sha256 list)
   - `traduzir` (one job per chapter of the delta; `permissions: contents: read`, only to check
     out; `environment: ptbr-sync`, the only job with `ANTHROPIC_API_KEY`; it receives no code from
-    any job: its OWN sparse checkout of `main` (just `AGENTS.md`, the style guide, the glossary and
+    any job: its OWN sparse checkout of `main` (just `i18n/AGENTS.md`, the style guide, the glossary and
     `traduz_delta.py`), a check that `main` is the one `preparar` used (otherwise it translates
     nothing), and only the `delta.json` of `preparar`, verified by sha256; it first checks the
     chapter name and the size of the matrix (`TRAD_MAX_CAPITULOS` 30) and runs
@@ -1177,7 +1179,7 @@ the migration PR (P11). Full list with options and recommendations: `i18n/DECISO
 2. Never run state-changing git commands (commit, add, rm, mv, checkout, switch, reset, stash,
    restore, merge, rebase, worktree, apply without --check, push, fetch). Read-only git is fine.
    Only the orchestrator commits, pushes and fetches (exceptions: the Copilot coding agent, on its
-   own PR branch, and the `ptbr-sync.yml` workflow, on `sync/upstream`; see AGENTS.md).
+   own PR branch, and the `ptbr-sync.yml` workflow, on `sync/upstream`; see i18n/AGENTS.md).
 3. Never write `po/pt-BR.po`. Test PO-writing code on a copy in your run dir. Only the
    orchestrator applies translations to the real PO, one at a time, under the lock.
 4. Your run dir is `$SP/runs/<your-label>/` (create it). Builds and temp files go there, never in

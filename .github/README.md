@@ -155,7 +155,7 @@ $ i18n/build.sh --help
 
 Antes de traduzir, leia:
 
-1. [`AGENTS.md`](/AGENTS.md), o ponto de entrada para quem traduz (pessoas e agentes de IA), com as
+1. [`i18n/AGENTS.md`](/i18n/AGENTS.md), o ponto de entrada para quem traduz (pessoas e agentes de IA), com as
    regras do trabalho.
 2. O [guia de estilo](/i18n/GUIA-DE-ESTILO.md) e o [glossário](/i18n/glossario.yml).
 3. As [decisões do mantenedor](/i18n/DECISOES.md): o que já foi decidido, o que é provisório e o

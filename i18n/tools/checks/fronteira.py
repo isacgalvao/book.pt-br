@@ -3,8 +3,9 @@
 Todo caminho do upstream (src/, listings/, packages/, tools/, ci/, book.toml,
 README.md, ...) tem de continuar idêntico ao upstream, byte a byte. O fork só
 pode criar ou alterar os caminhos dele (contrato §1; as constantes EXATOS,
-PADROES e PREFIXOS abaixo são a única lista deste módulo: AGENTS.md, CLAUDE.md,
-po/**, i18n/** e parte de .github/, inclusive po/.gitignore e i18n/.gitignore).
+PADROES e PREFIXOS abaixo são a única lista deste módulo: CLAUDE.md, po/**,
+i18n/** e parte de .github/, inclusive po/.gitignore e i18n/.gitignore). O AGENTS.md
+da raiz é do upstream desde 03/12/2026; o do fork é i18n/AGENTS.md.
 
 O check olha quatro coisas:
 
@@ -61,7 +62,6 @@ NOME = "fronteira"
 
 # Caminhos do fork (contrato §1).
 EXATOS = frozenset({
-    "AGENTS.md",
     "CLAUDE.md",
     ".github/README.md",
     ".github/copilot-instructions.md",

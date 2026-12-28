@@ -659,7 +659,7 @@ def preparar_saida(texto):
         motivo = _motivo_os(erro) if isinstance(erro, OSError) else "elos simbólicos demais"
         raise _ErroDeUso(f"não foi possível resolver a saída {texto!r}: {motivo}") from None
     raiz = RAIZ.resolve()
-    if real.is_relative_to(raiz):  # vale também para i18n/ e po/ (AGENTS.md, segurança, 3)
+    if real.is_relative_to(raiz):  # vale também para i18n/ e po/ (i18n/AGENTS.md, segurança, 3)
         raise _ErroDeUso(f"a saída {texto!r} fica dentro do repositório (nem i18n/ nem po/ "
                          "servem); use um diretório fora dele (por exemplo, dentro do "
                          "diretório de trabalho da sessão)")
@@ -679,7 +679,7 @@ def preparar_saida(texto):
 def _eh_lote(caminho, cap):
     """True se `caminho` é um arquivo comum que é um lote desta ferramenta, do capítulo `cap`.
 
-    O nome <CAP>-<NN>.json também é o das traduções e dos relatórios do apply.py (AGENTS.md):
+    O nome <CAP>-<NN>.json também é o das traduções e dos relatórios do apply.py (i18n/AGENTS.md):
     só o conteúdo (objeto com `capitulo` igual a `cap`, `lote` e `entradas`) diz que é lote.
     """
     if caminho.is_symlink() or not caminho.is_file():

@@ -7,7 +7,7 @@
 #             autoport.py, slugs.py e delta.py, aplica a guarda de reestruturação e publica
 #             os artefatos (delta.json, PO, bundle git, sha256).
 #   traduzir  o único job com ANTHROPIC_API_KEY; um job por capítulo do delta. Não recebe
-#             código de job nenhum: faz o checkout da main (só AGENTS.md, o guia, o glossário
+#             código de job nenhum: faz o checkout da main (só i18n/AGENTS.md, o guia, o glossário
 #             e o traduz_delta.py), confere que ela é a main do preparar e roda esse
 #             traduz_delta.py (chamada à API sem ferramentas, git nem shell). Do preparar
 #             entra só o delta.json. permissions: contents: read, só para o checkout.
@@ -40,7 +40,7 @@
 # Fronteira do upstream. O fork nunca edita um arquivo do upstream, e o upstream nunca deve
 # tocar um caminho do fork. O preparar (antes do merge, para avisar cedo) e o publicar (que
 # decide) conferem, só com git, o que o upstream trouxe (a função guarda_fronteira, igual nos
-# dois): (a) nenhum caminho do fork (po/, i18n/, AGENTS.md, CLAUDE.md, .github/README.md,
+# dois): (a) nenhum caminho do fork (po/, i18n/, CLAUDE.md, .github/README.md,
 # .github/copilot-instructions.md, .github/workflows/ptbr-*) nem arquivo de instrução ou
 # configuração de agente (CLAUDE.md, AGENTS.md e GEMINI.md, também com .local, .mcp.json,
 # .claude e .cursor, em qualquer pasta, e .github/instructions/; pasta ou link), e nenhum link
@@ -180,10 +180,14 @@
 #     for legítima (por exemplo, o upstream ganhou um .github/dependabot.yml), faça o sync
 #     à mão num branch a partir da main: git merge FETCH_HEAD, atualiza_po.sh, autoport.py,
 #     slugs.py, delta.py, traduz_delta.py (com --max-entradas e --max-requisicoes),
-#     apply.py --modo sync e check.py, como no AGENTS.md; leia o main.yml novo ANTES de
+#     apply.py --modo sync e check.py, como no i18n/AGENTS.md; leia o main.yml novo ANTES de
 #     empurrar o branch (o push dispara os workflows dele); abra o PR como rascunho e mescle
 #     com "Create a merge commit". Se não for legítima, não faça o merge. Mexer nos padrões
 #     da guarda só depois de decidir que o novo arquivo é aceitável.
+#     Caso conhecido: desde 03/12/2026 (0dc9b6b2) o upstream tem um AGENTS.md na raiz, e a
+#     guarda olha a árvore inteira dele: enquanto o mantenedor não decidir aceitar esse
+#     arquivo (nas duas cópias da função), TODO sync automático é recusado e o sync é à mão.
+#     O AGENTS.md do fork é i18n/AGENTS.md, então o merge não conflita.
 #   - Re-run: "Re-run failed jobs" repete só o que falhou (por exemplo, o capítulo cuja
 #     chamada à API caiu) e aproveita o resto; os artefatos são substituídos (overwrite).
 #     O montar só usa traduções feitas sobre o preparar desta tentativa.
@@ -588,7 +592,7 @@ jobs:
             echo "::error title=Conflito no merge do upstream::alguém editou um caminho do upstream no fork, ou um PR de sync anterior foi mesclado com squash ou rebase (veja a lista no resumo)"
             {
               echo "### Conflito no merge do upstream"
-              echo "O fork só muda caminhos próprios (po/, i18n/, AGENTS.md, ...). Outra causa possível: um PR"
+              echo "O fork só muda caminhos próprios (po/, i18n/, CLAUDE.md, ...). Outra causa possível: um PR"
               echo "de sync mesclado com squash ou rebase (o merge-base não avança e o merge parte de uma base antiga)."
               echo "Estes arquivos conflitaram:"
               git diff --name-only --diff-filter=U | sed 's/^/    /'
@@ -803,7 +807,7 @@ jobs:
           ref: ${{ env.RAMO_BASE }}
           persist-credentials: false
           sparse-checkout: |
-            /AGENTS.md
+            /i18n/AGENTS.md
             /i18n/GUIA-DE-ESTILO.md
             /i18n/glossario.yml
             /i18n/tools/traduz_delta.py
@@ -821,7 +825,7 @@ jobs:
             exit 1
           fi
           atual=$(git rev-parse --verify --end-of-options 'HEAD^{commit}')
-          esperados=$'./AGENTS.md\n./i18n/GUIA-DE-ESTILO.md\n./i18n/glossario.yml\n./i18n/tools/traduz_delta.py'
+          esperados=$'./i18n/AGENTS.md\n./i18n/GUIA-DE-ESTILO.md\n./i18n/glossario.yml\n./i18n/tools/traduz_delta.py'
           presentes=$(find . -path ./.git -prune -o -type f -print | LC_ALL=C sort)
           if [[ "$presentes" != "$esperados" ]]; then
             echo "::error title=Checkout inesperado::o checkout esparso deveria ter só os quatro arquivos de ferramentas"

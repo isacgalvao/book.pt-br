@@ -68,8 +68,8 @@ confirma() { g add -A && g commit -q -m "$1"; }
 upstream() { g update-ref refs/remotes/upstream/main "$(g rev-parse "$1")"; }  # o upstream/main desta cópia
 
 # ----------------------------------------------------------------------------------------------
-# Repositório-base. Upstream: u0 (raiz) <- u1 <- u2; u1a = u0 + AGENTS.md próprio (o upstream cria um
-# caminho do fork); u1w = u1 + arquivo com curinga no nome; u1r = u1 + o revert dele (árvore igual à de u0).
+# Repositório-base. Upstream: u0 (raiz) <- u1 <- u2; u1a = u0 + CLAUDE.md próprio (o upstream cria um
+# caminho do fork); u1g = u0 + AGENTS.md na raiz (é do upstream; o do fork é i18n/AGENTS.md); u1w = u1 + arquivo com curinga no nome; u1r = u1 + o revert dele (árvore igual à de u0).
 # Fork: main = u0 + os caminhos do fork. Sobre ele:
 # merged (merge commit de u1), squash (u1 mesclado com squash), rebase (u1 e u2 recomitados em linha),
 # squash-extra e squash-extra2 (squash + commit do fork) e squash-ours (squash + merge -s ours registrado).
@@ -86,7 +86,9 @@ escreve src/ch01.md "cap 1 v1"; rm "$D/ci/x.txt"; escreve src/ch03.md "cap 3 v1"
 g checkout -q -b u2 u1
 escreve src/ch01.md "cap 1 v2"; escreve src/ch02.md "cap 2 v2"; confirma U2
 g checkout -q -b u1a u0
-escreve AGENTS.md "agents do upstream"; confirma U1a
+escreve CLAUDE.md "claude do upstream"; confirma U1a
+g checkout -q -b u1g u0
+escreve AGENTS.md "agents do upstream"; confirma U1g
 g checkout -q -b u1w u1
 escreve "src/a*b [1].md" "nome com curinga"; confirma U1w
 g checkout -q -b u1r u1
@@ -94,7 +96,7 @@ g revert --no-edit u1 >/dev/null 2>&1 || { echo "revert de u1 falhou" >&2; exit 
 g checkout -q --orphan orfao
 g rm -rfq .; escreve outro.txt "historia sem relacao"; confirma Orfao
 g checkout -q -b main u0
-escreve AGENTS.md "agents do fork"; escreve CLAUDE.md "claude"; escreve .github/README.md "readme do fork"
+escreve i18n/AGENTS.md "agents do fork"; escreve CLAUDE.md "claude"; escreve .github/README.md "readme do fork"
 escreve .github/copilot-instructions.md "copilot"; escreve .github/workflows/ptbr-ci.yml "name: ptbr"
 escreve po/pt-BR.po "po"; escreve po/.gitignore "*.lock"; escreve i18n/tools/x.py "x = 1"; escreve i18n/GUIA.md "guia"
 confirma F0
@@ -195,9 +197,11 @@ cen c3 "commit apaga um arquivo do upstream" "erro:ci/x.txt:commit-apagado"
 s_c3() { upstream u0; g rm -q ci/x.txt; g commit -q -m f; }
 cen c4 "commit cria um arquivo fora dos caminhos do fork" "erro:src/novo.md:commit-novo"
 s_c4() { upstream u0; escreve src/novo.md novo; confirma f; }
-cen c5 "commit só em caminhos do fork (AGENTS.md, po/, i18n/, workflow ptbr-*.yml)" "nenhum"
-s_c5() { upstream u0; escreve AGENTS.md novo; escreve po/pt-BR.po novo; escreve i18n/tools/y.py y
+cen c5 "commit só em caminhos do fork (CLAUDE.md, po/, i18n/, workflow ptbr-*.yml)" "nenhum"
+s_c5() { upstream u0; escreve CLAUDE.md novo; escreve po/pt-BR.po novo; escreve i18n/tools/y.py y
          escreve .github/workflows/ptbr-novo.yml n; confirma f; }
+cen c5b "commit cria AGENTS.md na raiz (é do upstream; o do fork é i18n/AGENTS.md)" "erro:AGENTS.md:commit-novo"
+s_c5b() { upstream u0; escreve AGENTS.md novo; confirma f; }
 cen c6 "commit em workflow que não é ptbr-*.yml, ou numa subpasta (o * não atravessa a barra)" \
     "erro:.github/workflows/outro.yml:commit-novo | erro:.github/workflows/ptbr-sub/x.yml:commit-novo"
 s_c6() { upstream u0; escreve .github/workflows/outro.yml o; escreve .github/workflows/ptbr-sub/x.yml s
@@ -221,8 +225,8 @@ cen c14 "merge de <ref> em andamento (MERGE_HEAD = <ref>): o índice tem o upstr
 s_c14() { upstream u1; g merge -q --no-commit --no-ff u1 >/dev/null 2>&1; }
 cen c14b "merge de <ref> em andamento e uma edição à mão por cima, na árvore" "erro:src/ch01.md:alterado@arvore"
 s_c14b() { s_c14; escreve src/ch01.md "cap 1 mexido à mão"; }
-cen c14c "merge em andamento com conflito add/add num caminho do fork (o upstream criou AGENTS.md)" \
-    "erro:AGENTS.md:conflito-fork | erro:AGENTS.md:fork-compartilhado"
+cen c14c "merge em andamento com conflito add/add num caminho do fork (o upstream criou CLAUDE.md)" \
+    "erro:CLAUDE.md:conflito-fork | erro:CLAUDE.md:fork-compartilhado"
 s_c14c() { upstream u1a; g merge -q --no-commit --no-ff u1a >/dev/null 2>&1; }
 cen c15 "a referência é o próprio fork (tem po/ e i18n/)" "AMB:ref-do-fork"
 s_c15() { upstream main; }
@@ -240,10 +244,12 @@ cen c16f "diretório que não é um repositório git" "AMB:nao-repo"
 s_c16f() { rm -rf -- "${D:?}/.git"; }
 
 # ---- d: caminho do fork que <ref> também tem ------------------------------------------------------
-cen d1 "o upstream tem AGENTS.md e o HEAD tem o mesmo conteúdo" "nenhum"
-s_d1() { upstream u1a; escreve AGENTS.md "agents do upstream"; confirma f; }
-cen d2 "o upstream tem AGENTS.md e o do HEAD difere (o sync conflitaria)" "erro:AGENTS.md:fork-compartilhado"
+cen d1 "o upstream tem CLAUDE.md e o HEAD tem o mesmo conteúdo" "nenhum"
+s_d1() { upstream u1a; escreve CLAUDE.md "claude do upstream"; confirma f; }
+cen d2 "o upstream tem CLAUDE.md e o do HEAD difere (o sync conflitaria)" "erro:CLAUDE.md:fork-compartilhado"
 s_d2() { upstream u1a; }
+cen d3 "o upstream tem AGENTS.md na raiz e o fork o mesclou; o do fork é i18n/AGENTS.md" "nenhum"
+s_d3() { upstream u1g; g merge -q --no-ff -m m u1g >/dev/null; }
 
 # ---- e: nomes que não são UTF-8 -------------------------------------------------------------------
 cen e1 "commit com nome de arquivo não UTF-8: o achado escreve \\xNN" 'erro:src/inv\xffalid.md:commit-novo'
@@ -259,7 +265,7 @@ s_a2() { upstream u0; escreve i18n/novo.txt n; }
 cen a3 "não rastreado e ignorado pelo .gitignore (info/exclude)" "nenhum"
 s_a3() { upstream u0; printf '*.tmp\n' >> "$D/.git/info/exclude"; escreve lixo.tmp l; }
 cen a4 "alteração não commitada só em caminhos do fork" "nenhum"
-s_a4() { upstream u0; escreve po/pt-BR.po alterado; escreve AGENTS.md alterado; g add AGENTS.md; }
+s_a4() { upstream u0; escreve po/pt-BR.po alterado; escreve CLAUDE.md alterado; g add CLAUDE.md; }
 
 # ---- r: restauração do conteúdo do upstream (não é erro; o commit errado continua sendo) ---------
 cen r1 "commit errado e o upstream restaurado com git checkout (índice e árvore)" "erro:src/ch01.md:commit-alterado"
@@ -335,7 +341,7 @@ est c12  "D  ci/x.txt|?? ci/x.txt| base=u0"
 est c13  "A  novo.txt| base=u0"
 est c14  "D  ci/x.txt|M  src/ch01.md|A  src/ch03.md| MERGE_HEAD=u1 base=u0"
 est c14b "D  ci/x.txt|MM src/ch01.md|A  src/ch03.md| MERGE_HEAD=u1 base=u0"
-est c14c "AA AGENTS.md| MERGE_HEAD=u1a base=u0"
+est c14c "AA CLAUDE.md| MERGE_HEAD=u1a base=u0"
 est r1   "M  src/ch01.md| base=u0"
 est r2   " M src/ch01.md| base=u0"
 est m1   " M src/ch01.md| base=u0"

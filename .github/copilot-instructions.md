@@ -1,13 +1,14 @@
 # Instruções para o GitHub Copilot
 
-Leia o [`AGENTS.md`](../AGENTS.md) da raiz antes de qualquer coisa: ele é a fonte única de processo,
+Leia o [`i18n/AGENTS.md`](../i18n/AGENTS.md) antes de qualquer coisa: ele é a fonte única de processo,
 papéis e segurança deste repositório (estilo em `i18n/GUIA-DE-ESTILO.md`, termos em
-`i18n/glossario.yml`). Se algo aqui parecer divergir dele, vale o `AGENTS.md`.
+`i18n/glossario.yml`). Se algo aqui parecer divergir dele, vale o `i18n/AGENTS.md`. O `AGENTS.md` da
+raiz é do rust-lang/book (que não aceita issues nem PRs) e não vale para este fork.
 
 As 8 regras mais importantes:
 
 1. **Seu único papel é o de tradutor de um capítulo**, quando o mantenedor atribuir a você a issue
-   desse capítulo (seção “GitHub Copilot coding agent” do `AGENTS.md`; no spike, nenhuma é
+   desse capítulo (seção “GitHub Copilot coding agent” do `i18n/AGENTS.md`; no spike, nenhuma é
    atribuída). Tarefa de código, workflow, glossário ou sync não é sua: comente na issue e pare.
 2. **Nunca grave `po/pt-BR.po`** nem rode msgmerge ou `atualiza_po.sh`: só o orquestrador aplica
    traduções no PO. Entregue os JSON validados num commit em `i18n/entregas/<CAP>/` (pasta criada

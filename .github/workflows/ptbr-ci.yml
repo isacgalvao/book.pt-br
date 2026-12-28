@@ -30,7 +30,7 @@
 # capítulo; deixa i18n/entregas/ na ponta; um branch copilot/* que mexe fora de
 # i18n/entregas/<CAP>/*.json e do PO, ou cujas entregas são de outro capítulo que o do PO).
 # O PO sozinho, com o msgstr de um capítulo, passa num branch copilot/*: é o estado de
-# merge, depois que o orquestrador aplica as entregas e apaga a pasta (AGENTS.md). O PR de
+# merge, depois que o orquestrador aplica as entregas e apaga a pasta (i18n/AGENTS.md). O PR de
 # sync (branch sync/* do próprio repositório) fica fora da regra, e o rótulo
 # `ptbr-estrutural` (posto pelo mantenedor num PR estrutural, como
 # o da migração para PO; o rótulo tem de existir no repositório) faz as violações só
@@ -511,7 +511,7 @@ jobs:
           cp "$base/antes.po" "$base/trab.po"
           git archive "$SYNC_UPSTREAM" | tar -x --directory="$base/arvore"
           # O i18n/ do fork vai sobre a árvore do upstream: as ferramentas leem o src/ da raiz delas.
-          cp -r i18n AGENTS.md "$base/arvore/"
+          cp -r i18n "$base/arvore/"
           cd "$base/arvore" || exit 1
 
           bash i18n/build.sh pot "$base/pot"

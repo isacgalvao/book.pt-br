@@ -215,7 +215,7 @@ Legenda: ✅ feito e verificado · 🟡 rascunho no GitHub · ⏳ em andamento �
 | D05 | Glossário v2 | `i18n/glossario.yml` | ✅ 276 termos + 69 propostos pelos tradutores (provisórios) |
 | D06 | Guia de estilo | `i18n/GUIA-DE-ESTILO.md` | ✅ |
 | D07 | Erros recorrentes | `i18n/erros-recorrentes.yml` | ✅ |
-| D08 | Entrada única dos agentes | `AGENTS.md` | ✅ |
+| D08 | Entrada única dos agentes | `i18n/AGENTS.md` (na raiz até 28/12) | ✅ |
 | D09 | Ponteiro do Claude | `CLAUDE.md` | ✅ |
 | D10 | Instruções do Copilot | `.github/copilot-instructions.md` | ✅ |
 | D11 | README do fork | `.github/README.md` | ✅ reescrito |
