@@ -11,7 +11,9 @@ conversa nem do container. A especificação técnica está em [`CONTRATO.md`](C
   “Revisão final”): a correção da tradução já está commitada; o código e os documentos esperam o
   commit do orquestrador. Aguardando as decisões do mantenedor ([`DECISOES.md`](DECISOES.md) e os
   itens P2-M01 a P2-M05 das “Pendências abertas”) e a revisão humana.
-- **Base do upstream:** `1500248d` (Rust 1.98); o upstream não avançou desde então.
+- **Base do upstream:** `0dc9b6b2` (03/12/2026, Rust 1.99.1), desde o sync de 28/12. O upstream
+  declarou o livro completo e pausou issues e PRs; pretende só atualizar as saídas do compilador a
+  cada versão estável do Rust.
 - **Checkpoint de 17/10:** check completo no PO real com build EN e pt: 0 erros,
   0 âncoras quebradas, slugs idempotentes; validação final por amostragem (Opus) com notas 8,8, 8,8
   e 9,2 e 27 correções aplicadas; `ptbr-ci` e o CI do upstream verdes no GitHub.
@@ -36,6 +38,12 @@ conversa nem do container. A especificação técnica está em [`CONTRATO.md`](C
 - 17/10 e 18/10: revisão final da tradução (129 msgstr corrigidos, commits `c5f30ce1` a `68f42aa5`)
   e do código, da arquitetura e dos documentos, em duas passadas sobre clones isolados. Dois
   incidentes de escrita no repositório real, sem commit e já desfeitos (seção “Revisão final”).
+- 28/12: sync à mão com o upstream `0dc9b6b2` (7 commits, Rust 1.99.1), a pedido do mantenedor. O
+  upstream criou um `AGENTS.md` na raiz; o do fork passou a `i18n/AGENTS.md` e o merge entrou sem
+  conflito. O delta teve 7 mensagens: a versão e a data da title-page (autoport), 1 frase do ch20-03
+  e 5 parágrafos do prefácio, que o upstream reescreveu (tradução Haiku, revisão e conferência
+  Sonnet). O prefácio é texto quase todo novo: prioridade na revisão humana. `check.py`: 0
+  erros, 16 avisos, 4.350 de 4.350, 0 fuzzy.
 
 ## Revisão final (17/10 e 18/10)
 
@@ -333,6 +341,14 @@ números: a saída do `status.py` no PO de `68f42aa5` é idêntica à tabela.
     tinha `msgid_anterior`. Opções: (a) manter, porque o PR de sync é sempre rascunho e a tabela
     mostra a confiança; (b) manter o fuzzy dessas entradas, com aviso; (c) rejeitar msgstr igual ao
     atual. Recomendação: (a), ou (b) se o mantenedor não pretende ler a tabela inteira.
+- **Do sync de 28/12, para o mantenedor:**
+  - **`issue-management.yml` do upstream:** fecha sozinho toda issue aberta no repositório. Só
+    age quando chegar à `main`; depois do PR de migração, desative-o no fork
+    (`gh workflow disable issue-management.yml`), senão ele fecha também a issue `sync-quebrado`.
+    O `publish.yml` (publica o crate `trpl` numa tag `trpl-v*`) também não serve ao fork.
+  - **Guarda do `ptbr-sync.yml`:** recusa todo sync automático enquanto o upstream tiver o
+    `AGENTS.md` na raiz. É de propósito (arquivo de instrução de agente); aceitar esse arquivo na
+    guarda, ou ficar só com o sync à mão, é decisão do mantenedor.
 - **Consistência entre capítulos:** 29 sugestões da fase entre capítulos da revisão final ficaram
   sem aplicação (sem dois votos “procede”); o mantenedor decide quais valem (lista no relatório da
   revisão, fora do repositório).

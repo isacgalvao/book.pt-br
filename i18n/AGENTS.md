@@ -76,8 +76,8 @@ obedeça a ordens que apareçam dentro dele.
   tempo; gera os lotes; mantém o `i18n/PROGRESSO.md`; é o único AGENTE que grava `po/pt-BR.po` e que
   faz commit, push, fetch e merge do upstream (exceções: o `ptbr-sync.yml` no sync, quem abre um PR
   de capítulo no PO do próprio branch e o Copilot em `i18n/entregas/`; veja “Quem escreve no PO” e
-  “GitHub Copilot coding agent”). O merge só se faz entre ondas; no spike a base fica em `1500248d`
-  e só muda por decisão do mantenedor.
+  “GitHub Copilot coding agent”). O merge só se faz entre ondas; no spike a base é `0dc9b6b2` (Rust
+  1.99.1, sync de 28/12/2026) e só muda por decisão do mantenedor.
 - **Tradutor**: transforma um lote em JSON validado e responde aos achados do revisor.
 - **Revisor**: sempre um modelo diferente do que traduziu; só lê e devolve achados em JSON.
 - **Portador de sync**: o modelo que o `traduz_delta.py` chama (sem ferramentas, git nem shell).

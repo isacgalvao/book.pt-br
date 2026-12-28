@@ -58,7 +58,8 @@ passes in one or two verification rounds. Two rules above all:
 - The base is frozen at upstream `1500248d` (Rust 1.98) during infrastructure, wave 0 and wave 1
   (note of 2026-10-15). Note of 2026-10-18: the spike ends with the base still at `1500248d`, and
   the freeze lasts until the maintainer decides to merge a newer upstream (i18n/AGENTS.md,
-  “Papéis”).
+  “Papéis”). Note of 2026-12-28: by the maintainer's decision the base is now `0dc9b6b2` (Rust
+  1.99.1).
   Only the orchestrator (or the `ptbr-sync.yml` workflow, once the maintainer configures it)
   fetches/merges upstream, and never in the middle of a chapter wave.
 
@@ -81,7 +82,7 @@ decision): measure progress with `status.py` / `po_util`, never with msgfmt.
 - gettext 0.21 (`msgmerge msgfmt msgcat msggrep msgattrib`), Python 3.13 with polib 1.1.1 and
   PyYAML 6.0.2 (6.0.1 has no wheel for 3.13; `ptbr-ci.yml` and `ptbr-sync.yml` install exactly
   this trio and `ptbr-deploy.yml` Python 3.13 + polib 1.1.1: change them together), shellcheck
-  0.9. Rust toolchain 1.98 (from `rust-toolchain`). The pt-BR build needs polib (`gemeas.py`);
+  0.9. Rust toolchain 1.99 (from `rust-toolchain`). The pt-BR build needs polib (`gemeas.py`);
   `traduz_delta.py` needs only the standard library (§6).
 - `$SP/env.sh` exports `REPO`, `SP`, `PATH` (with `$SP/bin`), `CARGO_TARGET_DIR=$SP/target`
   (holds the compiled trpl preprocessors) and `PYTHONDONTWRITEBYTECODE=1`.

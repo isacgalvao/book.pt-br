@@ -112,7 +112,7 @@ Pré-requisitos (o `build.sh` foi testado apenas em Linux):
 
 | Ferramenta | Observação |
 | --- | --- |
-| [Rust](https://rustup.rs) 1.98 e `cargo` | a versão vem de `rust-toolchain`; o `book.toml` do livro chama os pré-processadores `mdbook-trpl` com `cargo run` |
+| [Rust](https://rustup.rs) 1.99 e `cargo` | a versão vem de `rust-toolchain`; o `book.toml` do livro chama os pré-processadores `mdbook-trpl` com `cargo run` |
 | [mdBook](https://github.com/rust-lang/mdBook) 0.5.1, exatamente essa | `cargo install mdbook --version 0.5.1 --locked`, ou o binário das [releases](https://github.com/rust-lang/mdBook/releases). Com qualquer outra versão, mesmo uma 0.5.x mais nova, o `build.sh` avisa e segue; o `ptbr-ci` exige que o `build.sh` e os `ptbr-*.yml` usem a versão do `.github/workflows/main.yml` do upstream |
 | `mdbook-i18n-helpers` na revisão fixada | `cargo install --locked --git https://github.com/google/mdbook-i18n-helpers --rev 5025680762103f7da119fe6579e9a533299e2d8a mdbook-i18n-helpers` (a versão 0.4.0 do crates.io não serve: não extrai as legendas das listagens) |
 | gettext | `msgcat`, `msgmerge` e `msgfmt`; no Debian/Ubuntu, `apt install gettext` |
